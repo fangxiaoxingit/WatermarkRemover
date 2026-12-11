@@ -56,14 +56,14 @@ npm run test:browser
 
 ## 自动发布
 
-GitHub Actions 在主分支推送和 Pull Request 时运行测试与构建。推送 `v*` 标签时，核对标签、`extension/manifest.json` 和 `extension/package.json` 版本一致后，自动创建 Release、生成更新记录并上传安装包和 SHA-256 校验文件。
+GitHub Actions 使用固定的 Ubuntu 24.04 环境，在主分支推送和 Pull Request 时运行测试与构建。推送 `v*` 标签时，核对标签、`extension/manifest.json` 和 `extension/package.json` 版本一致后，自动创建 Release、生成更新记录并上传安装包和 SHA-256 校验文件。
 
 发布下一版时，先同步上述版本与锁文件，提交后执行：
 
 ```sh
-git tag -a v0.2.8 -m "发布 v0.2.8"
+git tag -a v0.2.9 -m "发布 v0.2.9"
 git push origin main
-git push origin v0.2.8
+git push origin v0.2.9
 ```
 
 示例标签需替换为待发布版本。工作流也可手动运行：在分支上运行仅生成构建产物，在版本标签上运行会发布或更新该标签的 Release。

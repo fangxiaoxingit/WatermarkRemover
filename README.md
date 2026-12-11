@@ -56,14 +56,14 @@ See [extension/README.en.md](extension/README.en.md) for more usage and code det
 
 ## Automated releases
 
-GitHub Actions runs tests and builds on pushes to the main branch and on Pull Requests. When a `v*` tag is pushed, the workflow verifies that the tag, `extension/manifest.json`, and `extension/package.json` have matching versions, then creates a Release, generates release notes, and uploads the installation package and a SHA-256 checksum file.
+GitHub Actions uses Ubuntu 24.04 and runs tests and builds on pushes to the main branch and on Pull Requests. When a `v*` tag is pushed, the workflow verifies that the tag, `extension/manifest.json`, and `extension/package.json` have matching versions, then creates a Release, generates release notes, and uploads the installation package and a SHA-256 checksum file.
 
 For the next release, synchronize these versions and the lockfile, commit the changes, then run:
 
 ```sh
-git tag -a v0.2.8 -m "发布 v0.2.8"
+git tag -a v0.2.9 -m "发布 v0.2.9"
 git push origin main
-git push origin v0.2.8
+git push origin v0.2.9
 ```
 
 Replace the example tag with the version being released. The workflow can also be run manually: running it on a branch produces build artifacts only; running it on a version tag publishes or updates the Release for that tag.

@@ -1,4 +1,4 @@
-# AI Original Image Export v0.2.8
+# AI Original Image Export v0.2.9
 
 [简体中文](README.md)
 
@@ -65,9 +65,11 @@ See [NOTICE.md](./NOTICE.md). This project does not copy the implementation of t
 - Localized extension metadata, settings, the popup, and export progress. Improved language selector arrow spacing and narrow-screen English layouts.
 - Added English documentation for the repository and extension, with regression coverage for language switching, preference synchronization, and downloads.
 
-## v0.2.8 changes
+## v0.2.9 changes
 
 - A smaller floating launcher shows only an icon and image count, hiding the count when it is zero.
 - Drag the launcher or move it with arrow keys. It stays visible when the viewport shrinks, and releasing a drag does not open the panel.
 - A narrower right-aligned panel is up to 420px wide and 760px tall, with five square thumbnails per row.
 - More compact controls and spacing, with browser regression coverage for both languages, dragging, viewport bounds, and zero counts.
+
+- Release workflows use Ubuntu 24.04 for compatibility with the current Playwright version. The v0.2.8 tag failed CI because of an incompatible runner OS and did not produce a Release.

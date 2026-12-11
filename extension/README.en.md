@@ -1,4 +1,4 @@
-# AI Original Image Export v0.2.7
+# AI Original Image Export v0.2.8
 
 [简体中文](README.md)
 
@@ -10,7 +10,7 @@ A Manifest V3 extension for desktop Chrome / Edge, requiring Chrome 116 or later
 2. Open `chrome://extensions/` (`edge://extensions/` in Edge) and enable Developer mode.
 3. Click **Load unpacked** and select `dist/` if you built from source, or the extracted package folder containing `manifest.json`.
 4. If an older version is already installed, click **Reload**, then refresh the Qianwen (千问) or Doubao (豆包) chat or shared conversation page.
-5. Click the blue-purple **Export original images** ("导出原图") button in the bottom-right corner of the chat or shared conversation page. Settings and help are also available from the toolbar entry.
+5. Click the blue-purple **Export original images** icon in the bottom-right corner of the chat or shared conversation page. Settings and help are also available from the toolbar entry.
 
 The distributable package is `ai-original-export.zip`. After extracting it, load the folder containing `manifest.json`.
 
@@ -18,7 +18,8 @@ The distributable package is `ai-original-export.zip`. After extracting it, load
 
 - Use the language selector at the top-right of settings to choose **Follow browser**, **简体中文**, or **English**. The default follows the browser UI language, with unsupported languages falling back to English and Chinese regional variants using Simplified Chinese. Manual preferences are saved in the current browser. Switching languages preserves image selection, previews, and running export tasks.
 - When the panel first opens, recognized images are selected by default. Newly detected images are not selected automatically afterward. Closing and reopening the panel preserves the selection.
-- Desktop previews show 5 images per row, approximately 116×155 pixels each, using a 3:4 portrait layout. Narrow screens automatically switch to 2 columns.
+- The compact launcher shows an icon and image count, hiding the count when it is zero. Drag it or focus it and use the arrow keys to move it; it stays within the viewport when the window shrinks.
+- The panel sits on the right, up to 420px wide and 760px tall, adapting to the viewport. It keeps 5 square thumbnails per row, approximately 74×74 pixels on desktop.
 - Click the enlargement icon in the bottom-right corner of a thumbnail to preview it on the current page at its original aspect ratio. Close the preview with its close button, by clicking the background, or by pressing Esc; the image selection is preserved.
 - Single-image downloads, individual batch downloads, and ZIP exports do not open a new page. Progress for fetching, packaging, browser saving, and completion appears above the Select all button.
 - Exports continue after the panel is closed or you navigate to another page. Return to the original chat to view the status. Do not reload the extension or close the browser during a download.
@@ -63,3 +64,10 @@ See [NOTICE.md](./NOTICE.md). This project does not copy the implementation of t
 - Live language changes preserve image selection, previews, scroll position, and running export tasks. Download filenames and ZIP failure notes use the language selected when the task starts.
 - Localized extension metadata, settings, the popup, and export progress. Improved language selector arrow spacing and narrow-screen English layouts.
 - Added English documentation for the repository and extension, with regression coverage for language switching, preference synchronization, and downloads.
+
+## v0.2.8 changes
+
+- A smaller floating launcher shows only an icon and image count, hiding the count when it is zero.
+- Drag the launcher or move it with arrow keys. It stays visible when the viewport shrinks, and releasing a drag does not open the panel.
+- A narrower right-aligned panel is up to 420px wide and 760px tall, with five square thumbnails per row.
+- More compact controls and spacing, with browser regression coverage for both languages, dragging, viewport bounds, and zero counts.

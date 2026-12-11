@@ -79,6 +79,9 @@ export const english: Record<string, string> = {
   导出进度: "Export progress",
   正在准备导出: "Preparing export",
   导出原图: "Export originals",
+  "导出原图 {count}": "Export originals {count}",
+  "导出原图 · 拖动或使用方向键移动":
+    "Export originals · Drag or use arrow keys to move",
   当前会话原图: "Original images in this conversation",
   "{platform} · 原图导出": "{platform} · Original image export",
   " · 原图导出": " · Original image export",

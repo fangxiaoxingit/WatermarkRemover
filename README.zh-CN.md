@@ -61,9 +61,9 @@ GitHub Actions 在主分支推送和 Pull Request 时运行测试与构建。推
 发布下一版时，先同步上述版本与锁文件，提交后执行：
 
 ```sh
-git tag -a v0.2.7 -m "发布 v0.2.7"
+git tag -a v0.2.8 -m "发布 v0.2.8"
 git push origin main
-git push origin v0.2.7
+git push origin v0.2.8
 ```
 
 示例标签需替换为待发布版本。工作流也可手动运行：在分支上运行仅生成构建产物，在版本标签上运行会发布或更新该标签的 Release。

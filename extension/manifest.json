@@ -1,10 +1,15 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "minimum_chrome_version": "116",
   "description": "__MSG_extensionDescription__",
-  "permissions": ["downloads", "storage", "activeTab", "offscreen"],
+  "permissions": [
+    "downloads",
+    "storage",
+    "activeTab",
+    "offscreen"
+  ],
   "host_permissions": [
     "https://workspace-zb-cdn.qianwen.com/*",
     "https://quark-aistudio-cdn.quark.cn/*",
@@ -38,7 +43,9 @@
         "https://doubao.com/thread/*",
         "https://www.doubao.com/thread/*"
       ],
-      "js": ["bridge.js"],
+      "js": [
+        "bridge.js"
+      ],
       "world": "MAIN",
       "run_at": "document_start"
     },
@@ -52,7 +59,9 @@
         "https://doubao.com/thread/*",
         "https://www.doubao.com/thread/*"
       ],
-      "js": ["content.js"],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],

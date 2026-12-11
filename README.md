@@ -61,9 +61,9 @@ GitHub Actions runs tests and builds on pushes to the main branch and on Pull Re
 For the next release, synchronize these versions and the lockfile, commit the changes, then run:
 
 ```sh
-git tag -a v0.2.7 -m "发布 v0.2.7"
+git tag -a v0.2.8 -m "发布 v0.2.8"
 git push origin main
-git push origin v0.2.7
+git push origin v0.2.8
 ```
 
 Replace the example tag with the version being released. The workflow can also be run manually: running it on a branch produces build artifacts only; running it on a version tag publishes or updates the Release for that tag.

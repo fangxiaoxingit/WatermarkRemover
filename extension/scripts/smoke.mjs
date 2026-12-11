@@ -153,6 +153,37 @@ try {
   const page = await context.newPage();
   await page.goto("https://www.qianwen.com/chat/chat-a");
   await page.getByRole("button", { name: "导出原图 1" }).waitFor();
+  const launcher = page.locator(".launcher");
+  const launchBefore = await launcher.boundingBox();
+  assert(launchBefore.width < 70 && launchBefore.height <= 40);
+  await page.mouse.move(launchBefore.x + 10, launchBefore.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(launchBefore.x - 140, launchBefore.y - 150, {
+    steps: 8,
+  });
+  await page.mouse.up();
+  assert.equal(
+    await page.locator(".panel").isVisible(),
+    false,
+    "drag must not open panel",
+  );
+  const launchAfter = await launcher.boundingBox();
+  assert(
+    launchAfter.x < launchBefore.x - 100 &&
+      launchAfter.y < launchBefore.y - 100,
+  );
+  await launcher.focus();
+  await page.keyboard.press("ArrowLeft");
+  assert((await launcher.boundingBox()).x < launchAfter.x);
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.waitForTimeout(100);
+  const clamped = await launcher.boundingBox();
+  assert(clamped.x >= 0 && clamped.x + clamped.width <= 390);
+  assert(clamped.y >= 0 && clamped.y + clamped.height <= 700);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  console.log(
+    "PASS compact launcher, drag without opening, keyboard movement and resize bounds",
+  );
   await page.getByRole("button", { name: "导出原图 1" }).click();
   assert.match(
     await page.locator("#wr-export-root .panel").innerText(),
@@ -659,6 +690,11 @@ try {
   );
   await page.evaluate(() => history.pushState({}, "", "/chat/chat-b"));
   await page.getByRole("button", { name: "导出原图 0" }).waitFor();
+  assert.equal(
+    await page.locator(".launcher b").isVisible(),
+    false,
+    "hide zero count",
+  );
   await page.evaluate((data) => {
     const s = document.createElement("script");
     s.type = "application/json";
@@ -784,11 +820,14 @@ try {
   );
   assert.equal(cards.filter((c) => c.top === cards[0].top).length, 5);
   assert(
-    cards[0].width < 125 &&
-      Math.abs(cards[0].width / cards[0].height - 3 / 4) < 0.01,
+    cards[0].width < 80 &&
+      Math.abs(cards[0].width / cards[0].height - 1) < 0.01,
   );
   await layoutPage.screenshot({ path: join(out, "five-column-panel.png") });
-  console.log("PASS five compact thumbnails per row");
+  const panelBounds = await layoutPage.locator(".panel").boundingBox();
+  assert(panelBounds.width <= 420 && panelBounds.height >= 700);
+  assert.equal(1440 - panelBounds.x - panelBounds.width, 12);
+  console.log("PASS narrow right panel with five square thumbnails per row");
   await options.locator("select[data-language]").selectOption("en");
   await layoutPage
     .locator("#wr-export-root[lang='en']")
@@ -817,6 +856,14 @@ try {
       });
     });
     assert.equal(overflow, false, `English controls fit at ${width}px`);
+    assert.equal(
+      await layoutPage
+        .locator(".grid")
+        .evaluate(
+          (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
+        ),
+      5,
+    );
     await layoutPage.screenshot({ path: join(out, `panel-en-${width}.png`) });
   }
   await layoutPage.evaluate(() => {

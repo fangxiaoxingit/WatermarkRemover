@@ -14,6 +14,8 @@ import {
 import { isActiveStatus, statusLabel } from "./task-status";
 import type { Asset, TaskProgress } from "./types";
 import styles from "./panel.css?inline";
+import { makeDraggable } from "./launcher";
+let cleanupLauncher: (() => void) | undefined;
 let context = contextFromUrl(location.href),
   registry = context ? new Registry(context) : null,
   enabled = true,
@@ -192,6 +194,8 @@ function setNotice(text: string | LocalizedText) {
   if (notice) setText(notice, text);
 }
 function dispose() {
+  cleanupLauncher?.();
+  cleanupLauncher = undefined;
   closeViewer(false);
   host?.remove();
   host = null;
@@ -214,7 +218,10 @@ function mount() {
   root.append(style);
   launch = button("", () => toggle(), "launcher");
   launch.innerHTML = logo;
-  launch.append(el("span", "", "导出原图"), el("b", "", "0"));
+  launch.append(el("b", "", "0"));
+  setAttribute(launch, "title", "导出原图 · 拖动或使用方向键移动");
+  launch.setAttribute("aria-expanded", "false");
+  cleanupLauncher = makeDraggable(launch);
   root.append(launch);
   panel = el("section", "panel");
   panel.setAttribute("role", "dialog");
@@ -368,7 +375,14 @@ async function exportAssets(
 function render() {
   if (!registry || !panel || !context) return;
   const all = [...registry.assets.values()];
-  setText(launch.querySelector("b")!, String(all.length));
+  const count = launch.querySelector("b")!;
+  setText(count, String(all.length));
+  count.hidden = all.length === 0;
+  setAttribute(
+    launch,
+    "aria-label",
+    message("导出原图 {count}", { count: all.length }),
+  );
   setText(
     summary,
     message("已识别 {count} 张 · 仅含当前会话已加载内容", {
